@@ -25,9 +25,9 @@ export async function GET(request: Request) {
 		const summary = await scrapeAndStore({ only, tracks, quiet: true });
 		revalidatePath('/', 'layout');
 		// Best-effort report; never block the response on mail problems.
-		await sendScrapeReport(summary, {
-			trigger: only ? `cron (only=${only})` : tracks ? 'cron' : 'cron (utan låtar)',
-		}).catch(() => {});
+		// await sendScrapeReport(summary, {
+		// 	trigger: only ? `cron (only=${only})` : tracks ? 'cron' : 'cron (utan låtar)',
+		// }).catch(() => {});
 		return NextResponse.json(summary, { status: summary.ok ? 200 : 207 });
 	} catch (err) {
 		const message = err instanceof Error ? err.stack || err.message : String(err);
