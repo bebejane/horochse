@@ -35,6 +35,7 @@ import { fetch as gronalund } from "./venues/gronalund";
 import { fetch as fylkingen } from "./venues/fylkingen";
 import { fetch as ronnells } from "./venues/ronnells";
 import { fetch as larryscorner } from "./venues/larryscorner";
+import { fetch as spice99 } from "./venues/spice99";
 
 export const SOURCES: [string, VenueFetch][] = [
   ["debaser", debaser],
@@ -73,4 +74,5 @@ export const SOURCES: [string, VenueFetch][] = [
   ["fylkingen", fylkingen],
   ["ronnells", ronnells],
   ["larryscorner", larryscorner],
+  ["spice99", spice99],
 ];

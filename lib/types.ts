@@ -33,7 +33,8 @@ export type VenueSlug =
   | "gronalund"
   | "fylkingen"
   | "ronnells"
-  | "larryscorner";
+  | "larryscorner"
+  | "spice99";
 
 export type TrackSource = "bandcamp" | "soundcloud" | "youtube" | "deezer";
 
@@ -147,6 +148,7 @@ export const VENUES: { slug: VenueSlug; name: string }[] = [
   { slug: "fylkingen", name: "Fylkingen" },
   { slug: "ronnells", name: "Rönnells" },
   { slug: "larryscorner", name: "Larry's Corner" },
+  { slug: "spice99", name: "Spice 99" },
 ];
 
 export const WEEKDAYS = ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"];

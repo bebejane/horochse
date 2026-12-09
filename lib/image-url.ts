@@ -5,7 +5,7 @@
 // venue is added; a missing host makes that venue's posters fail to optimize and
 // fall back to the placeholder in the UI.
 
-/** Allowed source hosts. Keep in sync with the venues. */
+/** Bildvärdar där även underdomäner är tillåtna. */
 export const IMAGE_ALLOWED_HOSTS = [
   "fasching.se",
   "admin.debaser.se",
@@ -33,6 +33,9 @@ export const IMAGE_ALLOWED_HOSTS = [
   "berns.se",
 ];
 
+/** Bildvärdar som tillåts med exakt värdnamn. */
+export const IMAGE_EXACT_HOSTS = ["images.ra.co", "static.ra.co"];
+
 /**
  * Whether `rawUrl` points at an allowlisted host. Tolerates a `www.` prefix and
  * subdomains (matching the `remotePatterns` generated in `next.config.ts`), and
@@ -42,8 +45,8 @@ export const IMAGE_ALLOWED_HOSTS = [
  */
 export function isAllowedImageHost(rawUrl: string): boolean {
   try {
-    const host = new URL(rawUrl).host.replace(/^www\./, "").toLowerCase();
-    return IMAGE_ALLOWED_HOSTS.some(
+    const host = new URL(rawUrl).host.toLowerCase();
+    return IMAGE_EXACT_HOSTS.includes(host) || IMAGE_ALLOWED_HOSTS.some(
       (allowed) => host === allowed || host.endsWith("." + allowed),
     );
   } catch {

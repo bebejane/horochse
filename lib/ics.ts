@@ -2,6 +2,7 @@ import { eventTracks, listenMoreItems } from "./events";
 import type { ConcertEvent } from "./types";
 
 export const VENUE_ADDRESSES: Record<string, string> = {
+  spice99: "Järngravskajen 6, 116 45 Stockholm",
   debaser: "Hornstulls Strand 4, 117 39 Stockholm",
   nalen: "Regeringsgatan 74, 111 39 Stockholm",
   fallan: "Hallgränd 19, 121 62 Johanneshov",

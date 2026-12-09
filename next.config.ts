@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next';
 
-import { IMAGE_ALLOWED_HOSTS } from './lib/image-url';
+import { IMAGE_ALLOWED_HOSTS, IMAGE_EXACT_HOSTS } from './lib/image-url';
 
 const nextConfig: NextConfig = {
 	sassOptions: {
@@ -18,11 +18,14 @@ const nextConfig: NextConfig = {
 		deviceSizes: [400, 800, 1200, 1920],
 		imageSizes: [200],
 		qualities: [75, 90, 100],
-		remotePatterns: IMAGE_ALLOWED_HOSTS.flatMap((hostname) => [
-			{ protocol: 'https' as const, hostname },
-			// Subdomains, notably the `www.` form some venues serve from.
-			{ protocol: 'https' as const, hostname: `**.${hostname}` },
-		]),
+		remotePatterns: [
+			...IMAGE_ALLOWED_HOSTS.flatMap((hostname) => [
+				{ protocol: 'https' as const, hostname },
+				// Subdomains, notably the `www.` form some venues serve from.
+				{ protocol: 'https' as const, hostname: `**.${hostname}` },
+			]),
+			...IMAGE_EXACT_HOSTS.map((hostname) => ({ protocol: 'https' as const, hostname })),
+		],
 	},
 	// TODO: remove once the pre-existing type errors (Mast.tsx, EventCard.tsx, …)
 	// are fixed. Build will not fail on type errors while this is set.
